@@ -1,0 +1,24 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Skill format and links
+        run: node tools/check-skills.mjs
+      - name: Context budget
+        run: node skills/aa-context-budget/scripts/context-budget.mjs --strict
+      - name: Plain language
+        run: node skills/aa-plain-language/scripts/prose-check.mjs --strict README.md AGENTS.md docs/*/*.md skills/*/SKILL.md skills/*/references/*.md
