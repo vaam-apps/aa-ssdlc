@@ -17,12 +17,13 @@ An agent loads a skill's description always and its body on demand.
 
 | Skill | Covers | Files beside `SKILL.md` |
 |---|---|---|
-| [`aa-diataxis`](../../skills/aa-diataxis/SKILL.md) | The four modes, the docs layout, signs of a mixed page | `references/` (one file per mode) |
-| [`aa-plain-language`](../../skills/aa-plain-language/SKILL.md) | Writing rules and the cutting pass | `references/word-list.md`, `scripts/prose-check.mjs` |
+| [`aa-diataxis`](../../skills/aa-diataxis/SKILL.md) | The four modes, the docs layout, signs of a mixed page, gaps when restructuring | `references/` (one file per mode) |
+| [`aa-plain-language`](../../skills/aa-plain-language/SKILL.md) | Writing rules, the cutting pass, and which text must pass the checker | `references/word-list.md`, `scripts/prose-check.mjs` |
 | [`aa-context-budget`](../../skills/aa-context-budget/SKILL.md) | The budget of AGENTS.md and of skills | `scripts/context-budget.mjs` |
-| [`aa-arc42`](../../skills/aa-arc42/SKILL.md) | arc42, one file per section, with its mode and diagram | None |
+| [`aa-arc42`](../../skills/aa-arc42/SKILL.md) | arc42, one file per section, with its mode and diagram; mapping to a repository's own file names | None |
 | [`aa-c4`](../../skills/aa-c4/SKILL.md) | C4 diagrams in Mermaid; the sequence and state pair for processes | None |
-| [`aa-madr`](../../skills/aa-madr/SKILL.md) | ADRs in MADR 4, who accepts them, how to change one | `assets/adr.md` |
+| [`aa-madr`](../../skills/aa-madr/SKILL.md) | ADRs in MADR 4, who accepts them, how to change one, mapping to a repository's own template | `assets/adr.md` |
+| [`aa-docs-revamp`](../../skills/aa-docs-revamp/SKILL.md) | The procedure to revamp an existing repository's docs: inventory, target map, restructure, guardrails, report | None |
 
 ## Scripts
 
@@ -30,6 +31,14 @@ All scripts use the Node standard library only.
 
 | Script | Arguments | Exit code 1 when |
 |---|---|---|
-| `prose-check.mjs` | `[--max-words N] [--vocab FILE]... [--strict] FILE...` | Under `--strict`: a sentence over N words (default 25), or a word from a vocabulary's "Not" column |
-| `context-budget.mjs` | `[--max N] [--strict] [FILE...]` | A file is over N words (default 400); under `--strict`, also a line that looks like evidence |
+| `prose-check.mjs` | `[--max-words N] [--vocab FILE]... [--strict] [--diff REF] [--summary] [--no-passive] FILE...` | Under `--strict`: a sentence over N words (default 25), or a word from a vocabulary's "Not" column |
+| `context-budget.mjs` | `[--max N] [--strict] [--allow-prefix P]... [FILE...]` | A file is over N words (default 400); under `--strict`, also a line that looks like evidence |
+
+`prose-check.mjs --diff REF` checks only the paragraphs that overlap lines changed since `REF`
+(`git diff -U0`), and a file new since `REF` whole. `--summary` prints one line per file.
+`--no-passive` drops the passive-voice advisories. In CI, run
+`prose-check.mjs --strict --diff origin/main <changed files>` as a ratchet.
+
+`context-budget.mjs` does not report decision and standard ids as tickets: `ADR`, `AD`, `RFC`,
+`ISO`, `CVE`, `GHSA`, `SP` and `UTF`. `--allow-prefix P`, repeatable, exempts more.
 | `tools/check-skills.mjs` | None; run from the repository root | A skill breaks the format or the budget of 150 lines, or a link is broken |
