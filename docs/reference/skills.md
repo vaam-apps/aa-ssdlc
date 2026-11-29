@@ -33,6 +33,7 @@ All scripts use the Node standard library only.
 |---|---|---|
 | `prose-check.mjs` | `[--max-words N] [--vocab FILE]... [--strict] [--diff REF] [--summary] [--no-passive] FILE...` | Under `--strict`: a sentence over N words (default 25), or a word from a vocabulary's "Not" column |
 | `context-budget.mjs` | `[--max N] [--strict] [--allow-prefix P]... [FILE...]` | A file is over N words (default 400); under `--strict`, also a line that looks like evidence |
+| `tools/check-skills.mjs` | None; run from the repository root | A skill breaks the format or the budget of 150 lines, or a link is broken |
 
 `prose-check.mjs --diff REF` checks only the paragraphs that overlap lines changed since `REF`
 (`git diff -U0`), and a file new since `REF` whole. `--summary` prints one line per file.
@@ -41,4 +42,3 @@ All scripts use the Node standard library only.
 
 `context-budget.mjs` does not report decision and standard ids as tickets: `ADR`, `AD`, `RFC`,
 `ISO`, `CVE`, `GHSA`, `SP` and `UTF`. `--allow-prefix P`, repeatable, exempts more.
-| `tools/check-skills.mjs` | None; run from the repository root | A skill breaks the format or the budget of 150 lines, or a link is broken |
