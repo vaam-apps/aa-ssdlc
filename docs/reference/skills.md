@@ -22,7 +22,7 @@ An agent loads a skill's description always and its body on demand.
 | [`aa-context-budget`](../../skills/aa-context-budget/SKILL.md) | The budget of AGENTS.md and of skills | `scripts/context-budget.mjs` |
 | [`aa-arc42`](../../skills/aa-arc42/SKILL.md) | arc42, one file per section, with its mode and diagram; mapping to a repository's own file names | None |
 | [`aa-c4`](../../skills/aa-c4/SKILL.md) | C4 diagrams in Mermaid; the sequence and state pair for processes | None |
-| [`aa-madr`](../../skills/aa-madr/SKILL.md) | ADRs in MADR 4, who accepts them, how to change one, mapping to a repository's own template | `assets/adr.md` |
+| [`aa-madr`](../../skills/aa-madr/SKILL.md) | Short, decision-first ADRs in MADR 4 with a word budget, who accepts them, how to change one, mapping to a repository's own template | `assets/adr.md`, `scripts/adr-budget.mjs` |
 | [`aa-docs-revamp`](../../skills/aa-docs-revamp/SKILL.md) | The procedure to revamp an existing repository's docs: inventory, target map, restructure, guardrails, report | None |
 
 ## Scripts
@@ -33,6 +33,7 @@ All scripts use the Node standard library only.
 |---|---|---|
 | `prose-check.mjs` | `[--max-words N] [--vocab FILE]... [--strict] [--diff REF] [--summary] [--no-passive] FILE...` | Under `--strict`: a sentence over N words (default 25), or a word from a vocabulary's "Not" column |
 | `context-budget.mjs` | `[--max N] [--strict] [--allow-prefix P]... [FILE...]` | A file is over N words (default 400); under `--strict`, also a line that looks like evidence |
+| `adr-budget.mjs` | `[--max N] [--soft N] FILE...` | An ADR file is over N words (default 350; `--soft`, default 250, only labels it `long`) |
 | `tools/check-skills.mjs` | None; run from the repository root | A skill breaks the format or the budget of 150 lines, or a link is broken |
 
 `prose-check.mjs --diff REF` checks only the paragraphs that overlap lines changed since `REF`
