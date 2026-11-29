@@ -1,6 +1,7 @@
 ---
 name: aa-change-record
 description: The change record of AA-SSDLC, a short record with fixed slots for one change (intent, risk tier, KPIs, threat note, decisions, guardrails, evidence, validation). Load when you start a change, open its issue or guardrail pull request, add evidence before review, or record a validation. It also says which parts of the record become lasting documentation.
+license: Apache-2.0
 ---
 
 # The change record

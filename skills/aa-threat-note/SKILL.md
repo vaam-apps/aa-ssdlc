@@ -1,6 +1,7 @@
 ---
 name: aa-threat-note
 description: The threat note of AA-SSDLC, a threat model of fifteen lines or fewer for one change. It covers what the change touches, its trust boundaries, the STRIDE threats that apply, threats specific to AI agents such as prompt injection and invented packages, and the guardrail that answers each threat. It also sets the risk tier. Load when you fill the threat note of a change record or decide its risk tier.
+license: Apache-2.0
 ---
 
 # The threat note

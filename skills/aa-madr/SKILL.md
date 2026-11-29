@@ -1,6 +1,7 @@
 ---
 name: aa-madr
 description: Architecture decision records in the MADR 4 format (Markdown Architectural Decision Records), with the AA-SSDLC rules on who may accept one, numbering, and how to change a past decision. Load when a change makes a decision that is hard to reverse, when you record, amend, supersede or review an ADR, or when a request conflicts with an accepted ADR.
+license: Apache-2.0
 ---
 
 # ADRs in MADR format

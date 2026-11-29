@@ -14,3 +14,7 @@ npx skills add vaam-apps/aa-ssdlc
 - [Adopt AA-SSDLC in a repository](docs/how-to/adopt.md) (how-to)
 - [The skills](docs/reference/skills.md) (reference)
 - [Why AA-SSDLC works this way](docs/explanation/aa-ssdlc.md) (explanation)
+
+## Licence
+
+[Apache License 2.0](LICENSE).

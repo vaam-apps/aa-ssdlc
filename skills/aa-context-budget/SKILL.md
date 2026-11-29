@@ -1,6 +1,7 @@
 ---
 name: aa-context-budget
 description: The budget for AGENTS.md, CLAUDE.md and other files an agent loads on every turn, and for skills. It sets what belongs in them, which is minimal requirements and pointers, and what moves out, such as layouts, status, evidence, run ids and dates. Includes a word-count script for CI. Load before you write or edit AGENTS.md or CLAUDE.md, write a skill, or when an agent guide has grown long.
+license: Apache-2.0
 ---
 
 # Context budget

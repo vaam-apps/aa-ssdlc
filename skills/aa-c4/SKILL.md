@@ -1,6 +1,7 @@
 ---
 name: aa-c4
 description: Diagrams for architecture docs with the C4 model (system context, container, component and deployment) in Mermaid, plus the rule for processes - a sequence diagram for the interaction and a state diagram for the lifecycle, with failing edges labelled. Load before you draw any diagram in documentation, an ADR, an arc42 section or a pull request description.
+license: Apache-2.0
 ---
 
 # C4 and process diagrams

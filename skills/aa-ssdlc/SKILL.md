@@ -1,6 +1,7 @@
 ---
 name: aa-ssdlc
 description: The AI-Assisted Secure Software Development Life Cycle. Load at the start of any change in a repository whose AGENTS.md or CLAUDE.md names aa-ssdlc, whether a feature, a fix, a refactor, a dependency bump or a documentation change. It sets the five gates a change passes before merge, who decides what, the risk tiers, and which aa-* skill to load for each step.
+license: Apache-2.0
 ---
 
 # AA-SSDLC

@@ -1,6 +1,7 @@
 ---
 name: aa-plain-language
 description: Plain-language writing rules for documentation and for any text an agent writes for people, such as docs, READMEs, pull request descriptions, commit bodies, comments and ADRs. The rules follow the Google developer documentation style guide and plain-language practice - lead with the answer, active voice, one idea per sentence, a set vocabulary - and add a cutting pass for the dense text models tend to write. Includes a prose checker script. Load before you write or review prose.
+license: Apache-2.0
 ---
 
 # Plain language

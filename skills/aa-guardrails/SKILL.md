@@ -1,6 +1,7 @@
 ---
 name: aa-guardrails
 description: How AA-SSDLC builds and protects the guardrails of a change, meaning its tests, lint, type checks, SAST, dependency and secret checks and docs checks. They go in a separate pull request, are shown failing first, sit under code owners, and are never weakened by the code they guard. Load when you write or change a test or a CI check, add a dependency, or are tempted to skip, disable or loosen a check.
+license: Apache-2.0
 ---
 
 # Guardrails

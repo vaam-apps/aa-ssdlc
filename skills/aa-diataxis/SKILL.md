@@ -1,6 +1,7 @@
 ---
 name: aa-diataxis
 description: Diátaxis, the documentation framework by Daniele Procida, applied to a repository. Every page is exactly one of four modes - tutorial, how-to guide, reference or explanation - and never mixes them. Load before you write, move, split or review any documentation page, including README files, guides, API reference, architecture docs and ADRs, or when you decide where a new piece of text belongs.
+license: Apache-2.0
 ---
 
 # Diátaxis

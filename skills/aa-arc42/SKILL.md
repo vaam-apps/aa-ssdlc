@@ -1,6 +1,7 @@
 ---
 name: aa-arc42
 description: Architecture documentation with the arc42 template, one file per section, each section in one Diátaxis mode, with C4 diagrams for structure and MADR ADRs for decisions. Load when you write or update architecture docs, describe a system's context, building blocks, runtime or deployment, record quality requirements, risks or the glossary, or when a change alters what the architecture docs describe.
+license: Apache-2.0
 ---
 
 # arc42

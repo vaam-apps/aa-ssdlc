@@ -1,6 +1,7 @@
 ---
 name: aa-kpis
 description: How to write the KPIs of a change in AA-SSDLC, both business goals and quality goals, each with a measure, a baseline, a target, a counter-measure, a source and a human owner. Load when you fill the KPI slot of a change record, propose a target, turn a quality KPI into a check, or read KPIs back after a release.
+license: Apache-2.0
 ---
 
 # KPIs
