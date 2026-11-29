@@ -21,6 +21,8 @@ To adopt AA-SSDLC, you need Node 20 or later and write access to the repository.
    ```
 
    The second line checks only the paragraphs a change touches, so untouched pages never fail.
+   It reads the base branch, so check out with `fetch-depth: 0`. A docs script that lists the
+   changed files from commits must run after you commit.
    Adjust the path if your agent installs skills somewhere else.
 6. Put tests, CI configuration and lint configuration under `CODEOWNERS`, as the
    `aa-guardrails` skill says.
