@@ -16,10 +16,11 @@ To adopt AA-SSDLC, you need Node 20 or later and write access to the repository.
 5. Add the checks to CI:
 
    ```sh
-   node .agents/skills/aa-context-budget/scripts/context-budget.mjs
-   node .agents/skills/aa-plain-language/scripts/prose-check.mjs --strict README.md docs/**/*.md
+   node .agents/skills/aa-context-budget/scripts/context-budget.mjs --strict
+   node .agents/skills/aa-plain-language/scripts/prose-check.mjs --strict --diff origin/main <changed .md files>
    ```
 
+   The second line checks only the paragraphs a change touches, so untouched pages never fail.
    Adjust the path if your agent installs skills somewhere else.
 6. Put tests, CI configuration and lint configuration under `CODEOWNERS`, as the
    `aa-guardrails` skill says.
