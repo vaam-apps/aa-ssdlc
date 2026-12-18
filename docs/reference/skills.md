@@ -25,6 +25,12 @@ An agent loads a skill's description always and its body on demand.
 | [`aa-madr`](../../skills/aa-madr/SKILL.md) | Short, decision-first ADRs in MADR 4 with a word budget, who accepts them, how to change one, mapping to a repository's own template | `assets/adr.md`, `scripts/adr-budget.mjs` |
 | [`aa-docs-revamp`](../../skills/aa-docs-revamp/SKILL.md) | The procedure to revamp an existing repository's docs: pull request check, inventory, target map, restructure, guardrails, report | None |
 
+## Architecture
+
+| Skill | Covers | Files beside `SKILL.md` |
+|---|---|---|
+| [`aa-hexagonal`](../../skills/aa-hexagonal/SKILL.md) | Ports, facades over cache/CPU/GPU adapters, builders, conformance testkits, the three lanes and the frame budget; twenty rules with their checks | `references/` (rules, checks, rust, testkit, typescript, kotlin-swift, lanes, migrate), `scripts/rings.mjs` |
+
 ## Scripts
 
 All scripts use the Node standard library only.
@@ -34,6 +40,7 @@ All scripts use the Node standard library only.
 | `prose-check.mjs` | `[--max-words N] [--vocab FILE]... [--strict] [--diff REF] [--summary] [--no-passive] [--show-full] FILE...` | Under `--strict`: a sentence over N words (default 25), or a word from a vocabulary's "Not" column |
 | `context-budget.mjs` | `[--max N] [--strict] [--allow-prefix P]... [FILE...]` | A file is over N words (default 400); under `--strict`, also a line that looks like evidence |
 | `adr-budget.mjs` | `[--max N] [--soft N] FILE...` | An ADR file is over N words (default 350; `--soft`, default 250, only labels it `long`) |
+| `rings.mjs` | `[--key K] [--allow RING=A,B]... [--deny RING=CRATE,..]...`, `cargo metadata` JSON on stdin | A crate has no ring, reaches a ring it may not, or holds a crate its ring denies |
 | `tools/check-skills.mjs` | None; run from the repository root | A skill breaks the format or the budget of 150 lines, or a link is broken |
 
 `prose-check.mjs --diff REF` checks only the paragraphs that overlap lines changed since `REF`
