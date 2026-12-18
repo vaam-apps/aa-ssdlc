@@ -17,6 +17,14 @@ for (const flag of ['--key', '--allow', '--deny']) {
   });
 }
 
+for (const flag of ['--allow', '--deny']) {
+  test(`rings.mjs: ${flag} without '=' exits 2 and keeps the built-in lists`, () => {
+    const r = run(rings, [flag, 'domain'], '{}');
+    assert.equal(r.status, 2);
+    assert.match(r.stderr, /usage/i);
+  });
+}
+
 test('adr-budget.mjs: an unreadable file exits 2 with a message', () => {
   const r = run('skills/aa-madr/scripts/adr-budget.mjs', ['no/such/file.md']);
   assert.equal(r.status, 2);
